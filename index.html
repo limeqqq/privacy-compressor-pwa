@@ -1,0 +1,110 @@
+<!DOCTYPE html>
+<html lang="ru" dir="ltr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Privacy Compressor & Asset Stripper</title>
+  <link rel="stylesheet" href="src/style.css">
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg">
+  <link rel="manifest" href="./manifest.json">
+</head>
+<body>
+  <div class="app">
+    <header>
+      <img class="header-logo" src="./favicon.svg" alt="Privacy Compressor Logo">
+      <h1>Privacy Compressor</h1>
+      <p>Batch image compression • Format conversion • EXIF/GPS stripping</p>
+    </header>
+
+    <main>
+      <!-- Drop Zone -->
+      <section class="drop-zone" id="drop-zone">
+        <img class="drop-zone-logo" src="./favicon.svg" alt="Logo">
+        <div class="drop-icon">📁</div>
+        <h2>Drag images here or click to select</h2>
+        <p>JPEG, PNG, WEBP, AVIF, HEIC, GIF, BMP, SVG, TIFF supported</p>
+        <input type="file" id="file-input" multiple accept="image/jpeg,image/png,image/webp,image/avif,image/heic,image/heif,image/bmp,image/gif,image/svg+xml,image/tiff,.heic,.heif,.bmp,.gif,.svg,.tif,.tiff" class="hidden-input">
+        <label for="file-input" class="btn-browse">Обзор</label>
+
+        <!-- File Queue inside Drop Zone -->
+        <section class="file-queue">
+          <h3>Добавленные файлы</h3>
+          <ul id="file-list" class="file-list grid">
+            <!-- Dynamically rendered -->
+          </ul>
+
+          <div id="status" class="status info"></div>
+        </section>
+      </section>
+
+      <!-- Settings Panel -->
+      <section class="settings-panel">
+        <h3>Настройки</h3>
+        <form id="settings-form">
+          <div class="setting-row">
+            <label for="output-format">Формат вывода:</label>
+            <select id="output-format" name="output-format">
+              <option value="WebP">WebP</option>
+              <option value="AVIF">AVIF (максимальное сжатие)</option>
+              <option value="JPEG">JPEG</option>
+              <option value="PNG">PNG (без потерь)</option>
+              <option value="ICO">ICO (Windows Icon)</option>
+              <option value="BMP">BMP (Windows Bitmap)</option>
+              <option value="TIFF">TIFF</option>
+              <option value="PDF">PDF (документ)</option>
+            </select>
+          </div>
+
+          <div class="setting-row">
+            <label id="quality-label">Качество <span id="quality-value">80%</span></label>
+            <input type="range" id="quality" name="quality" min="10" max="100" value="80">
+          </div>
+
+          <div class="setting-row">
+            <label>Масштаб:</label>
+            <div class="scale-group">
+              <label class="scale-btn active">
+                <input type="radio" name="scale" value="original" checked>
+                <span>Оригинал</span>
+              </label>
+              <label class="scale-btn">
+                <input type="radio" name="scale" value="1920">
+                <span>1920px (FHD)</span>
+              </label>
+              <label class="scale-btn">
+                <input type="radio" name="scale" value="1280">
+                <span>1280px (HD)</span>
+              </label>
+              <label class="scale-btn">
+                <input type="radio" name="scale" value="720">
+                <span>720px (Web)</span>
+              </label>
+            </div>
+          </div>
+
+          <div class="setting-row">
+            <label><input type="checkbox" id="strip-metadata" checked> Удалить метаданные и EXIF</label>
+          </div>
+
+          <div class="setting-row">
+            <label><input type="checkbox" id="grayscale"> Оттенки серого (Grayscale)</label>
+          </div>
+
+          <div class="setting-row">
+            <label for="filename-suffix">Суффикс имени файла:</label>
+            <input type="text" id="filename-suffix" value="_min" placeholder="_min">
+          </div>
+        </form>
+      </section>
+    </main>
+
+    <!-- Action Buttons -->
+    <footer class="action-buttons">
+      <button id="start-processing" class="btn-primary">Начать обработку</button>
+      <button id="clear-list" class="btn-secondary">Очистить список</button>
+    </footer>
+  </div>
+
+  <script type="module" src="src/main.js"></script>
+</body>
+</html>

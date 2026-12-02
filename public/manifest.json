@@ -1,0 +1,47 @@
+{
+  "name": "Privacy Compressor & Asset Stripper",
+  "short_name": "Privacy Compressor",
+  "description": "Batch image compression, format conversion, and automatic EXIF/GPS metadata stripping — 100% offline",
+  "start_url": ".",
+  "display": "standalone",
+  "theme_color": "#00d4aa",
+  "background_color": "#1a1a2e",
+  "orientation": "portrait-primary",
+  "scope": ".",
+  "icons": [
+    {
+      "src": "icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "icon-maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ],
+  "screenshots": [
+    {
+      "src": "screenshot-wide.png",
+      "sizes": "1920x1080",
+      "type": "image/png",
+      "form_factor": "wide",
+      "label": "Privacy Compressor — desktop"
+    },
+    {
+      "src": "screenshot-narrow.png",
+      "sizes": "1080x1920",
+      "type": "image/png",
+      "form_factor": "narrow",
+      "label": "Privacy Compressor — mobile"
+    }
+  ]
+}
