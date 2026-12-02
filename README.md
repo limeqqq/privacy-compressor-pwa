@@ -1,86 +1,89 @@
 # 🖼️ Privacy Compressor & Asset Stripper (PWA)
 
-[English](README.en.md) | **Русский**
+**English** | [Русский](README.ru.md)
 
 ![Local Only](https://img.shields.io/badge/Local%20Only-100%25-00d4aa)
 ![PWA](https://img.shields.io/badge/PWA-Installable-00b4d8)
 ![Zero Tracking](https://img.shields.io/badge/Zero%20Tracking-None-00d4aa)
 ![Offline Ready](https://img.shields.io/badge/Offline%20Ready-Cache--First-00b4d8)
 
-> Быстрый **клиентский** PWA-инструмент для локального сжатия изображений и очистки EXIF/GPS-метаданных. **Файлы никогда не покидают ваше устройство** — никакой отправки на внешние серверы, никакой аналитики.
+> A fast **client-side** PWA tool for local image compression and EXIF/GPS metadata stripping. **Your files never leave your device** — no uploads to external servers, no analytics.
 
 ---
 
-## ✨ Описание
+## ✨ Overview
 
-Privacy Compressor — это 100% офлайн-приложение (Progressive Web App), которое пакетно сжимает изображения, конвертирует форматы и **гарантированно удаляет все скрытые метаданные** (EXIF, GPS, серийные номера камер и т.д.). Обработка полностью происходит в браузере через HTML5 Canvas — перерисовка пикселей физически стирает все теги.
-
----
-
-## 📥 Поддерживаемые форматы
-
-| Направление | Форматы |
-|-------------|---------|
-| **Вход** | JPEG, PNG, WebP, AVIF, HEIC/HEIF, BMP, GIF, SVG, TIFF |
-| **Выход** | WebP, AVIF, JPEG, PNG, ICO, BMP, TIFF, PDF |
+Privacy Compressor is a 100% offline Progressive Web App that batch-compresses images, converts formats, and **guaranteed-removes all hidden metadata** (EXIF, GPS, camera serial numbers, etc.). All processing happens entirely in the browser via the HTML5 Canvas — pixel re-rendering physically wipes every tag.
 
 ---
 
-## 🔑 Ключевые фичи
+## 📥 Supported Formats
 
-- **100% Client-side & Offline** — Service Worker с Cache-First стратегией, приложение работает без интернета.
-- **Защита от апскейла** — строго downscaling: изображение никогда не увеличивается выше оригинала.
-- **Кастомный выбор разрешения и масштаба** — пресеты (Original / 1920 / 1280 / 720) с сохранением пропорций.
-- **Удобный экспорт** — упаковка в ZIP, копирование изображения в буфер обмена, кастомный суффикс имени файла.
-- **Открытие проводника строго по кнопке «Обзор»** + неоновый Drag & Drop с glow-анимацией.
-- **Grayscale-фильтр** и белый фон для JPEG — существенное уменьшение размера без артефактов.
-- **Установка как приложение** (PWA) на desktop и mobile.
+| Direction | Formats |
+|-----------|---------|
+| **Input** | JPEG, PNG, WebP, AVIF, HEIC/HEIF, BMP, GIF, SVG, TIFF |
+| **Output** | WebP, AVIF, JPEG, PNG, ICO, BMP, TIFF, PDF |
 
 ---
 
-## 🛠️ Стек технологий
+## 🔑 Key Features
+
+- **100% Client-side & Offline** — Service Worker with Cache-First strategy, the app works without an internet connection.
+- **Strict downscaling (no upscale)** — images are never enlarged beyond the original resolution.
+- **Custom resolution & scale selection** — presets (Original / 1920 / 1280 / 720) with aspect ratio preserved.
+- **EXIF/GPS stripping** — canvas re-encoding physically removes all metadata tags.
+- **Multi-format support** — broad input and output format coverage (see table above).
+- **Batch processing** — queue multiple files, processed sequentially to keep the UI responsive.
+- **Convenient export** — ZIP packaging, copy image to clipboard, custom filename suffix.
+- **File picker only via the "Browse" button** + neon Drag & Drop with glow animation.
+- **Grayscale filter** and white background for JPEG — significant size reduction without artifacts.
+- **Installable PWA** on desktop and mobile.
+
+---
+
+## 🛠️ Tech Stack
 
 - **Vanilla JavaScript** (ES Modules)
-- **HTML5 Canvas API** — ресайз, сжатие, стирание EXIF
-- **Vite** — dev-сервер и production-сборка
-- **heic-to** (современный libheif 1.23) — декодирование HEIC/HEIF
-- **utif2** — декодирование TIFF
-- **jszip** — упаковка результатов в ZIP
-- **Node.js** — автоматизированные тесты
+- **HTML5 Canvas API** — resize, compress, strip EXIF
+- **Vite** — dev server and production build
+- **heic-to** (modern libheif 1.23) — HEIC/HEIF decoding
+- **utif2** — TIFF decoding
+- **jszip** — ZIP packaging
+- **Node.js** — automated tests
 - **PWA** — `manifest.json` + Service Worker
 
 ---
 
-## 🚀 Локальный запуск
+## 🚀 Quick Start
 
 ```bash
-# Установка зависимостей
+# Install dependencies
 npm install
 
-# Режим разработки (http://localhost:5173)
+# Development mode (http://localhost:5173)
 npm run dev
 
-# Production-сборка (папка dist/)
+# Production build (dist/)
 npm run build
 
-# Превью production-сборки
+# Preview the production build
 npm run preview
 
-# Тесты
+# Tests
 npm test
 ```
 
 ---
 
-## 🔐 Гарантии приватности
+## 🔐 Privacy Guarantees
 
-- **0 бэкенда** — все операции выполняются локально в браузере.
-- **Никаких файлов не покидает устройство.**
-- Canvas-перерисовка физически удаляет все EXIF/GPS-теги.
-- Никакой аналитики, трекинга или внешних запросов.
+- **0 backend** — all operations run locally in the browser.
+- **No files ever leave your device.**
+- Canvas re-rendering physically removes all EXIF/GPS tags.
+- No analytics, tracking, or external requests.
 
 ---
 
-## 📄 Лицензия
+## 📄 License
 
 ISC
