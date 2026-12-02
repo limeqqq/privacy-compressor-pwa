@@ -2,6 +2,8 @@
 
 [English](README.md) | **Русский**
 
+> 🚀 **Демо онлайн:** [https://limeqqq.github.io/privacy-compressor-pwa/](https://limeqqq.github.io/privacy-compressor-pwa/)
+
 ![Local Only](https://img.shields.io/badge/Local%20Only-100%25-00d4aa)
 ![PWA](https://img.shields.io/badge/PWA-Installable-00b4d8)
 ![Zero Tracking](https://img.shields.io/badge/Zero%20Tracking-None-00d4aa)
